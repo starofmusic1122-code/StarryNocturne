@@ -166,6 +166,83 @@ footer {
   <a href="index.html">RETURN TO ASTRELLE</a>
   <p>© STARRY NOCTURNE</p>
 </footer>
+<style>
+#viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  border: none;
+  margin: 0;
+  padding: 55px 12px 24px;
+  background: #080F20;
+  color: #DAC7A1;
+}
 
+#viewer[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+#viewer img {
+  max-width: 100%;
+  max-height: calc(100% - 40px);
+  object-fit: contain;
+}
+
+#viewer button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  color: #DAC7A1;
+  font-size: 30px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+#viewer-title {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+</style>
+
+<dialog id="viewer">
+  <button type="button" aria-label="Close"
+          onclick="document.getElementById('viewer').close()">×</button>
+  <img id="viewer-image" alt="">
+  <div id="viewer-title"></div>
+</dialog>
+
+<script>
+const viewer = document.getElementById('viewer');
+
+document.querySelectorAll('figure a').forEach(link => {
+  link.addEventListener('click', event => {
+    const photo = link.querySelector('img');
+    if (!photo || !viewer.showModal) return;
+
+    event.preventDefault();
+
+    const image = document.getElementById('viewer-image');
+    image.src = photo.src;
+    image.alt = photo.alt;
+
+    document.getElementById('viewer-title').textContent = photo.alt;
+
+    viewer.showModal();
+  });
+});
+</script>
 </body>
 </html>
