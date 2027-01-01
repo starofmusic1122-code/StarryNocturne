@@ -81,5 +81,78 @@ nav {
     </p>
   </figcaption>
 </figure>
+<style>
+#viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  border: 0;
+  margin: 0;
+  padding: 55px 12px 24px;
+  background: #080F20;
+  color: #DAC7A1;
+}
+
+#viewer[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+#viewer img {
+  max-width: 100%;
+  max-height: calc(100% - 40px);
+  object-fit: contain;
+}
+
+#viewer button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: 0;
+  color: #DAC7A1;
+  font-size: 30px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+#viewer-title {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+</style>
+
+<dialog id="viewer">
+  <button aria-label="Close" onclick="viewer.close()">×</button>
+  <img id="viewer-image" alt="">
+  <div id="viewer-title">Silent Nocturne</div>
+</dialog>
+
+<script>
+const viewer = document.getElementById("viewer");
+const photoLink = document.querySelector("figure a");
+
+photoLink.addEventListener("click", event => {
+  if (!viewer.showModal) return;
+
+  event.preventDefault();
+
+  const image = document.getElementById("viewer-image");
+  image.src = "silent-nocturne.jpg.JPG";
+  image.alt = "Silent Nocturne";
+
+  viewer.showModal();
+});
+</script>
 </body>
 </html>
