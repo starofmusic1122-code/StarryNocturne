@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection | ASTRELLE</title>
+
+<style>
+body {
+  background: #080F20;
+  color: #DAC7A1;
+  margin: 0;
+  padding: 35px 18px;
+  text-align: center;
+  font-family: Georgia, serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  border-bottom: 1px solid #554C3E;
+  padding-bottom: 28px;
+}
+
+.logo {
+  font-family: Didot, Georgia, serif;
+  font-size: 26px;
+  letter-spacing: 5px;
+}
+
+.brand {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 12px;
+}
+
+h1 {
+  font-size: 25px;
+  font-weight: normal;
+  letter-spacing: 4px;
+  margin: 45px 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 38px 18px;
+  max-width: 1000px;
+  margin: auto;
+  align-items: start;
+}
+
+figure {
+  margin: 0;
+}
+
+figure:first-child {
+  grid-column: 1 / -1;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  margin-top: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  text-align: left;
+  color: #C4B99F;
+}
+
+#viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  border: 0;
+  margin: 0;
+  padding: 55px 12px 24px;
+  background: #080F20;
+  color: #DAC7A1;
+}
+
+#viewer[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+#viewer img {
+  max-width: 100%;
+  max-height: calc(100% - 110px);
+  object-fit: contain;
+}
+
+button {
+  background: transparent;
+  color: #DAC7A1;
+  border: 1px solid #554C3E;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border: 0;
+  font-size: 28px;
+}
+
+#viewer-title {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+footer {
+  border-top: 1px solid #554C3E;
+  margin-top: 60px;
+  padding: 28px 0;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">
+    <div>✦</div>
+    <div class="logo">ASTRELLE</div>
+    <div class="brand">BY STARRY NOCTURNE</div>
+  </a>
+</header>
+
+<h1>COLLECTION</h1>
+
+<main class="gallery" id="gallery"></main>
+
+<dialog id="viewer">
+  <button class="close" aria-label="Close"
+    onclick="viewer.close()">×</button>
+
+  <img id="viewer-image" alt="">
+  <div id="viewer-title"></div>
+
+  <button onclick="shuffle()">
+    SHUFFLE
+  </button>
+</dialog>
+
+<footer>
+  <a href="index.html">RETURN TO ASTRELLE</a>
+  <p>© STARRY NOCTURNE</p>
+</footer>
+
+<script src="works.js"></script>
+
+<script>
+const gallery = document.getElementById("gallery");
+const viewer = document.getElementById("viewer");
+let current = -1;
+
+function showWork(index) {
+  current = index;
+  const work = works[index];
+
+  document.getElementById("viewer-image").src = work.image;
+  document.getElementById("viewer-image").alt = work.title;
+  document.getElementById("viewer-title").textContent = work.title;
+
+  if (!viewer.open) viewer.showModal();
+}
+
+function shuffle() {
+  if (!works.length) return;
+
+  let next;
+  do {
+    next = Math.floor(Math.random() * works.length);
+  } while (next === current && works.length > 1);
+
+  showWork(next);
+}
+
+works.forEach((work, index) => {
+  const figure = document.createElement("figure");
+  const link = document.createElement("a");
+  const img = document.createElement("img");
+  const caption = document.createElement("figcaption");
+
+  link.href = work.image;
+  img.src = work.image;
+  img.alt = work.title;
+  caption.textContent = work.title;
+
+  link.appendChild(img);
+  figure.appendChild(link);
+  figure.appendChild(caption);
+  gallery.appendChild(figure);
+
+  link.addEventListener("click", event => {
+    if (!viewer.showModal) return;
+    event.preventDefault();
+    showWork(index);
+  });
+});
+
+if (new URLSearchParams(location.search).has("shuffle")) {
+  if (viewer.showModal) shuffle();
+}
+</script>
+
+</body>
+</html>
