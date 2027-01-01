@@ -4,5 +4,7 @@ const works = [
   { title: "Blue Reverie", image: "blue-reverie.JPG" },
   { title: "Violet Echo", image: "violet-echo.JPG" },
   { title: "The Lightkeeper", image: "the-lightkeeper.JPG" },
-  { title: "Crescendo", image: "crescendo.jpg" }
+  { title: "Crescendo", image: "crescendo.jpg" },
+  { title: "Serenade", image: "Serenade.JPG" },
+  { title: "Constellation", image: "Constellation.JPG" }
 ];
